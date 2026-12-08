@@ -1,5 +1,5 @@
-import React from 'react';
-import { Head } from '@inertiajs/react';
+﻿import React from 'react';
+
 import AppLayout from '../Layouts/AppLayout';
 import Hero from '../Components/Hero';
 import MissionSection from '../Components/MissionSection';
@@ -10,7 +10,7 @@ export default function Home({ navigation, hero, mission, carouselCards, pharmac
     return (
         <>
             <Head>
-                <title>ORIGIN – Deep Sea Bio-Medical Research</title>
+                <title>ORIGIN â€“ Deep Sea Bio-Medical Research</title>
                 <meta
                     name="description"
                     content="The exploration of the ocean depths will benefit humankind. Starting with micro-organisms and their application in Bio-Medical research."
