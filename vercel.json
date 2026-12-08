@@ -1,4 +1,0 @@
-﻿{
-  "buildCommand": "npx vite build --config vite.vercel.config.js",
-  "outputDirectory": "dist"
-}
