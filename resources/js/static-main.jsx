@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '../css/app.css';
 import Home from './Pages/Home';
@@ -25,7 +25,7 @@ const staticData = {
         headline: 'The ocean holds the blueprint for the next generation of medicine.',
         description: 'Exploring extreme marine ecosystems to isolate novel bioactive compounds for targeted therapeutics.',
     },
-    cards: [
+    carouselCards: [
         {
             id: 'lab',
             number: '01',
