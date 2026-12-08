@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: auto !important; /* Dikelola oleh Lenis */
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background-color: #181454;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+}
+
+/* Keyframes Idle & Lingkungan Laut */
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(1.2deg);
+    }
+}
+
+@keyframes shipBob {
+    0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+    }
+    50% {
+        transform: translate3d(0, -9px, 0) rotate(1.2deg);
+    }
+}
+
+@keyframes waveShift {
+    0% {
+        transform: translate3d(0%, 0, 0);
+    }
+    50% {
+        transform: translate3d(-3%, 2px, 0);
+    }
+    100% {
+        transform: translate3d(0%, 0, 0);
+    }
+}
+
+@keyframes cloudDrift {
+    0%, 100% {
+        transform: translate3d(0px, 0, 0);
+    }
+    50% {
+        transform: translate3d(18px, 0, 0);
+    }
+}
+
+@keyframes beaconPulse {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    85% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translate3d(var(--sway, 12px), -140px, 0) scale(1.1);
+        opacity: 0;
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-ship-bob {
+    animation: shipBob 4.8s ease-in-out infinite;
+}
+
+.animate-wave-shift {
+    animation: waveShift 7s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+    animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.animate-beacon {
+    animation: beaconPulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-slow,
+    .animate-ship-bob,
+    .animate-wave-shift,
+    .animate-cloud-drift,
+    .animate-beacon {
+        animation: none !important;
+    }
+}
