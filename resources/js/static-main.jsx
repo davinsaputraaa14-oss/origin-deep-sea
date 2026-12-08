@@ -6,12 +6,12 @@ import Home from './Pages/Home';
 const staticData = {
     navigation: {
         left: [
-            { label: 'Our Mission_', target: '#mission' },
-            { label: 'Contribute_', target: '#research' },
+            { label: 'Our Mission', target: '#mission' },
+            { label: 'Contribute', target: '#research' },
         ],
         right: [
-            { label: 'Careers_', target: '#pharmacy' },
-            { label: 'Contact Us_', target: '#contact' },
+            { label: 'Careers', target: '#pharmacy' },
+            { label: 'Contact Us', target: '#contact' },
         ],
     },
     hero: {
@@ -52,6 +52,8 @@ const staticData = {
         eyebrow: 'Abyssal Zone — 4,000m',
         title: 'Oceanic Pharmacy',
         description: 'Translating deep-sea biodiversity into clinically validated treatments.',
+        primaryCta: 'EXPLORE COMPOUNDS',
+        secondaryCta: 'RESEARCH PAPERS',
     },
 };
 
