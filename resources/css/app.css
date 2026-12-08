@@ -3,112 +3,145 @@
 @tailwind utilities;
 
 @layer base {
+    :root {
+        --font-display: 'Syne', sans-serif;
+        --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
     html {
-        scroll-behavior: auto !important; /* Dikelola oleh Lenis */
+        scroll-behavior: auto;
+        background-color: #0B0938;
+        color: #FFFFFF;
+        font-family: var(--font-sans);
     }
 
     body {
-        font-family: 'DM Sans', sans-serif;
-        background-color: #181454;
-        color: #ffffff;
         overflow-x: hidden;
+        background-color: #0B0938;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: #F0508C;
+        color: #FFFFFF;
     }
 }
 
-/* Keyframes Idle & Lingkungan Laut */
-@keyframes floatSlow {
-    0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-10px) rotate(1.2deg);
-    }
+.font-display {
+    font-family: var(--font-display);
 }
 
-@keyframes shipBob {
-    0%, 100% {
-        transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+/* Animasi Ambient (Awan, Ombak, Gelembung) */
+@keyframes cloudDrift {
+    0% {
+        transform: translateX(-2%);
     }
     50% {
-        transform: translate3d(0, -9px, 0) rotate(1.2deg);
+        transform: translateX(2.5%);
+    }
+    100% {
+        transform: translateX(-2%);
     }
 }
 
 @keyframes waveShift {
     0% {
-        transform: translate3d(0%, 0, 0);
+        transform: translateX(0) scaleY(1);
     }
     50% {
-        transform: translate3d(-3%, 2px, 0);
+        transform: translateX(-2%) scaleY(1.06);
     }
     100% {
-        transform: translate3d(0%, 0, 0);
+        transform: translateX(0) scaleY(1);
     }
 }
 
-@keyframes cloudDrift {
+@keyframes oceanSwell {
     0%, 100% {
-        transform: translate3d(0px, 0, 0);
+        transform: translate3d(0, 0, 0) scaleY(1);
     }
     50% {
-        transform: translate3d(18px, 0, 0);
+        transform: translate3d(-2.5%, -6px, 0) scaleY(1.04);
     }
 }
 
-@keyframes beaconPulse {
-    0%, 100% {
-        opacity: 0.25;
-        transform: scale(0.95);
+@keyframes waveFlowSlow {
+    0% {
+        transform: translate3d(0, 0, 0);
     }
     50% {
-        opacity: 0.95;
-        transform: scale(1.12);
+        transform: translate3d(-3%, 4px, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes waveFlowReverse {
+    0% {
+        transform: translate3d(-3%, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -5px, 0);
+    }
+    100% {
+        transform: translate3d(-3%, 0, 0);
     }
 }
 
 @keyframes bubbleRise {
     0% {
-        transform: translate3d(0, 0, 0) scale(0.85);
+        transform: translateY(0) scale(0.8);
         opacity: 0;
     }
-    15% {
-        opacity: 0.75;
+    20% {
+        opacity: 0.7;
     }
-    85% {
-        opacity: 0.55;
+    80% {
+        opacity: 0.5;
     }
     100% {
-        transform: translate3d(var(--sway, 12px), -140px, 0) scale(1.1);
+        transform: translateY(-220px) scale(1.15);
         opacity: 0;
     }
 }
 
-.animate-float-slow {
-    animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-.animate-ship-bob {
-    animation: shipBob 4.8s ease-in-out infinite;
+.animate-cloud-drift {
+    animation: cloudDrift 18s ease-in-out infinite;
 }
 
 .animate-wave-shift {
     animation: waveShift 7s ease-in-out infinite;
+    transform-origin: bottom center;
 }
 
-.animate-cloud-drift {
-    animation: cloudDrift 14s ease-in-out infinite;
+.animate-ocean-swell {
+    animation: oceanSwell 5.5s ease-in-out infinite;
+    transform-origin: bottom center;
 }
 
-.animate-beacon {
-    animation: beaconPulse 3.2s ease-in-out infinite;
+.animate-wave-slow {
+    animation: waveFlowSlow 7s ease-in-out infinite;
 }
 
+.animate-wave-reverse {
+    animation: waveFlowReverse 5s ease-in-out infinite;
+}
+
+.animate-bubble {
+    animation: bubbleRise var(--duration, 6s) ease-in infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Aksibilitas: matikan animasi berlebih jika user mengaktifkan Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-    .animate-float-slow,
-    .animate-ship-bob,
-    .animate-wave-shift,
     .animate-cloud-drift,
-    .animate-beacon {
+    .animate-wave-shift,
+    .animate-ocean-swell,
+    .animate-wave-slow,
+    .animate-wave-reverse,
+    .animate-bubble {
         animation: none !important;
     }
 }
